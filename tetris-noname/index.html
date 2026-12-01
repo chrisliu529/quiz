@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方块游戏 · NES 规则</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">A-TYPE · NTSC</p>
+        <h1>方块游戏</h1>
+        <p class="subtitle">经典玩法，逐帧重现。</p>
+      </div>
+      <span class="badge">PLAYER 01</span>
+    </header>
+
+    <section class="layout" aria-label="游戏区域">
+      <div class="game-frame">
+        <canvas id="screen" width="520" height="560" aria-label="俄罗斯方块游戏画面"></canvas>
+      </div>
+      <aside class="panel">
+        <div class="panel-heading"><span>游戏设置</span><span class="dot"></span></div>
+        <label for="level">起始等级</label>
+        <select id="level"></select>
+        <div class="actions">
+          <button id="start" type="button">开始游戏</button>
+          <button id="pause" class="secondary" type="button" disabled>暂停</button>
+        </div>
+        <button id="autoplay" class="secondary autoplay" type="button" aria-pressed="false">自动游玩</button>
+        <p id="status" class="status" role="status">选择等级，开始游戏。</p>
+        <section id="record-review" hidden>
+          <div class="divider"></div>
+          <h2>对局回顾</h2>
+          <label for="recordings">本地记录</label>
+          <select id="recordings"></select>
+          <div class="actions">
+            <button id="review" class="secondary" type="button">查看记录</button>
+            <button id="export" class="secondary" type="button">导出 JSON</button>
+          </div>
+          <div class="actions">
+            <button id="previous-step" class="secondary" type="button" disabled>上一步</button>
+            <button id="next-step" class="secondary" type="button" disabled>下一步</button>
+          </div>
+          <label for="decision-number" class="decision-label">跳转到自动决策编号</label>
+          <div class="actions">
+            <input id="decision-number" type="number" min="1" step="1" disabled>
+            <button id="go-decision" class="secondary" type="button" disabled>跳转</button>
+          </div>
+          <button id="exit-review" class="secondary autoplay" type="button" disabled>返回当前游戏</button>
+          <p id="record-status" class="status" role="status"></p>
+        </section>
+        <p id="record-error" class="status" role="alert" hidden></p>
+        <div class="divider"></div>
+        <h2>操作说明</h2>
+        <dl class="controls">
+          <div><dt>左右移动</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+          <div><dt>顺时针旋转</dt><dd><kbd>X</kbd></dd></div>
+          <div><dt>逆时针旋转</dt><dd><kbd>Z</kbd></dd></div>
+          <div><dt>加速下落</dt><dd><kbd>↓</kbd></dd></div>
+          <div><dt>暂停 / 继续</dt><dd><kbd>Enter</kbd></dd></div>
+        </dl>
+        <p class="note">原版没有硬掉落、踢墙和现代锁定延迟。</p>
+      </aside>
+    </section>
+    <footer>使用键盘游玩 · 基于 Nintendo NES NTSC 规则</footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

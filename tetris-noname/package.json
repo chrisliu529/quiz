@@ -1,0 +1,11 @@
+{
+  "name": "tetris-noname",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/game.test.mjs tests/ai.test.mjs tests/cli.test.mjs tests/autoplay.test.mjs tests/recording.test.mjs",
+    "ai": "node ai-cli.mjs"
+  }
+}
